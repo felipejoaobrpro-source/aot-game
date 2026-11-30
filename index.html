@@ -48,14 +48,14 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0}
 #bG{right:calc(var(--r) + 80px);bottom:calc(var(--b) + 172px)}
 #pal{bottom:calc(var(--b) + 292px)}
 .bar{width:130px}}
-.top{position:fixed;z-index:6;right:calc(var(--r) + 14px);width:92px;height:30px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;font-family:inherit;font-size:11px;padding:0}
-#bE{top:calc(var(--t) + 8px)}#bF{top:calc(var(--t) + 44px)}#bI{top:calc(var(--t) + 80px)}
+.top{position:fixed;z-index:6;right:calc(var(--r) + 14px);width:84px;height:26px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;font-family:inherit;font-size:11px;padding:0}
+#bE{top:calc(var(--t) + 8px)}#bF{top:calc(var(--t) + 38px)}#bI{top:calc(var(--t) + 68px)}
 #hpf{background:#c0453a}
 #hurt{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,transparent 40%,rgba(200,30,20,.7));opacity:0;transition:opacity .3s}
 #edt{position:fixed;z-index:8;left:50%;top:calc(var(--t) + 8px);transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);background:rgba(20,24,22,.88);border-radius:8px;font-size:12px;flex-wrap:wrap;justify-content:center;max-width:90vw}
 #edt button{height:28px;padding:0 10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;font-family:inherit;font-size:12px}
 #edt input{width:110px}
-#bO{top:calc(var(--t) + 116px);display:none}
+#bO{top:calc(var(--t) + 98px);display:none}
 #cmd{position:fixed;z-index:7;left:50%;top:calc(var(--t) + 52px);transform:translateX(-50%);display:none;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);background:rgba(20,24,22,.9);border-radius:10px;width:min(92vw,420px)}
 #cmd .crow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:11px}
 #cmd button{height:32px;padding:0 10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;font-family:inherit;font-size:12px}
@@ -63,7 +63,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0}
 .mrow{display:flex;gap:14px;justify-content:center;margin:14px 0}
 .mbtn{padding:14px 22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font-family:inherit;font-size:17px}
 #mopt{margin:8px 0;font-size:13px}#intro p{font-size:12px;opacity:.85;margin:6px 0 0}
-#qbar{position:fixed;z-index:6;top:calc(var(--t) + 8px);left:50%;transform:translateX(-50%);display:none;gap:4px;flex-wrap:wrap;justify-content:center;max-width:58vw}
+#qbar{position:fixed;z-index:6;top:calc(var(--t) + 8px);left:50%;transform:translateX(-50%);display:none;gap:4px;flex-wrap:wrap;justify-content:center;max-width:74vw}
 #qbar button{height:28px;padding:0 8px;border:1px solid var(--line);background:rgba(20,24,22,.75);color:var(--ink);border-radius:6px;font-family:inherit;font-size:11px;touch-action:none}
 #myRole{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px;font-family:inherit}
 #obj{position:fixed;z-index:5;top:calc(var(--t) + 46px);left:50%;transform:translateX(-50%);display:none;text-align:center;font-size:12px;pointer-events:none;text-shadow:0 1px 3px #000a;max-width:46vw}
@@ -77,6 +77,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0}
 #bars:before,#bars:after{content:"";position:absolute;left:0;right:0;height:12vh;background:#000}
 #bars:before{top:0}#bars:after{bottom:0}
 #bars span{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-size:17px;z-index:2;text-shadow:0 1px 4px #000}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:10;transition:opacity .15s}
 </style>
 </head>
 <body>
@@ -95,19 +96,20 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0}
 <button class="btn" id="bW">Assobio</button>
 <button class="btn" id="bK">Cortar mão (1)</button>
 <div id="obj"></div>
-<div id="qbar"><button data-c="follow">Seguir</button><button data-c="march">Marcha</button><button data-c="fast">Galope</button><button data-c="combat">Combater</button><button data-c="stop">Parar</button><button data-c="retreat">Recuar</button><button data-c="base">Base</button></div>
+<div id="qbar"><button data-c="follow">Seguir</button><button data-c="march">Marcha</button><button data-c="fast">Galope</button><button data-c="combat">Combater</button><button data-c="stop">Parar</button><button data-c="retreat">Recuar</button></div>
 <div id="cmd"><div class="crow">Formação: <button data-c="file">Fila</button><button data-c="spread">Semicírculo</button><button data-c="wedge">Cunha</button></div>
 <div class="crow">Rumo (verde): <button data-c="dirF">Frente</button><button data-c="dirL">Esquerda</button><button data-c="dirR">Direita</button><button data-c="dirB">Trás</button></div>
 <div class="crow"><button data-c="follow">Seguir-me</button><button data-c="march">Marcha</button><button data-c="fast">Galope</button><button data-c="combat">Combater</button></div>
-<div class="crow"><button data-c="stop">Parar</button><button data-c="retreat">Recuar</button><button data-c="base">Montar base</button><button data-c="wider">Abrir formação</button><button data-c="narrower">Fechar formação</button></div></div>
+<div class="crow"><button data-c="stop">Parar</button><button data-c="retreat">Recuar</button><button data-c="wider">Abrir formação</button><button data-c="narrower">Fechar formação</button></div></div>
 <div id="end"><div id="endt"></div><div id="ends"></div><button onclick="location.reload()">Voltar ao menu</button></div>
 <div id="pal"><button class="pc" id="pr" style="background:#c0392b"></button><button class="pc" id="pg" style="background:#2f8f4e"></button><button class="pc" id="pk" style="background:#1c1c1c"></button></div>
 <div id="hurt"></div><button class="top" id="bE">Layout</button><button class="top" id="bF">Tela cheia</button><button class="top" id="bI">IA: ligada</button><button class="top" id="bO">Ordens</button>
 <div id="edt"><span>Arraste os controles; toque num para o tamanho</span><label>Tamanho <input type="range" id="esz" min="0.6" max="1.8" step="0.05" value="1"></label><button id="erst">Redefinir</button><button id="eok">Concluir</button></div>
 <div id="boss"></div>
-<div id="bars"><span>O Capitão enfrenta a Titã Fêmea</span></div>
+<div id="flash"></div>
+<div id="bars"><span id="barsT"></span></div>
 <div id="msg"></div>
-<div id="intro"><div><h1>Equipamento de manobra <small style="font-size:11px;opacity:.6">v6</small></h1>
+<div id="intro"><div><h1>Equipamento de manobra <small style="font-size:11px;opacity:.6">v8</small></h1>
 <div class="mrow"><button class="mbtn" id="mFree">Prática livre</button><button class="mbtn" id="mExp">Expedição</button></div>
 <div id="mopt">Soldados na expedição: <input type="range" id="nSol" min="12" max="60" step="4" value="40"> <b id="nSolV">40</b> (mais soldados = percurso maior)</div>
 <div id="mopt">Titãs: <input type="range" id="tDen" min="1" max="5" step="1" value="3"> <b id="tDenV">Normal</b></div>
@@ -303,7 +305,7 @@ function outpost(z){
   put(city,wallBox(10,26,10),0xd9c9a8,16,13,z+8,false);boxes.push(bxs(11,0,z+3,21,26,z+13));
   put(city,hip(10,10,10),0x3e4650,16,31,z+8,true);roof(16,z+8,5.3,5.3,26,10,true,false);
 }
-outpost(4200);
+
 function gtree(x,z){
   var gy=terrH(x,z),H=55+rnd()*45,R=2.4+rnd()*1.6,gc=rnd()<.5?0x2a4a2e:0x35603a;
   put(city,new T.CylinderGeometry(R*.8,R,H,6),0x4a3626,x,gy+H/2,z,true);
@@ -372,7 +374,7 @@ var trail=new T.Mesh(new T.RingGeometry(1.5,2,20,1,-1.1,2.2),new T.MeshBasicMate
 // ================= estado =================
 var $=function(id){return document.getElementById(id)};
 var mt;function toast(t){var m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeout(mt);mt=setTimeout(function(){m.style.opacity=0},1100)}
-var P=new T.Vector3(0,1,0),V=new T.Vector3(),yaw=0,pitch=-.15,camPos=new T.Vector3(0,3,9),grounded=false,GMAX=300,gas=300,mounted=null,stam=100,lastLook=0,hp=100,respawnT=0,AIon=true,MODE="",playerHeld=null,myHorse=null,capeTex,spinT=0,spinCd=0,spinDir=1,spinRoll=0,bank=0,prevHd=0;
+var P=new T.Vector3(0,1,0),V=new T.Vector3(),yaw=0,pitch=-.15,camPos=new T.Vector3(0,3,9),grounded=false,GMAX=300,gas=300,mounted=null,stam=100,lastLook=0,hp=100,respawnT=0,AIon=true,MODE="",playerHeld=null,myHorse=null,capeTex,spinT=0,spinCd=0,spinDir=1,spinRoll=0,bank=0,prevHd=0,gallopOn=false;
 var cq=new T.Vector3(),nn=new T.Vector3(),tmp=new T.Vector3(),tmp2=new T.Vector3();
 var inp={x:0,y:0,boost:false,jump:false},keys={};
 var ray=new T.Raycaster();ray.far=200;
@@ -424,7 +426,7 @@ function hold(id,on,off){
   e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
 }
 var nop=function(){};
-hold('bB',function(){inp.boost=true},function(){inp.boost=false});
+hold('bB',function(){if(mounted){gallopOn=!gallopOn;toast(gallopOn?'Galope ligado':'Galope desligado')}else inp.boost=true},function(){inp.boost=false});
 hold('bJ',function(){if(mounted)dismount(true);else inp.jump=true},nop);
 hold('bG',function(){if(grounded&&!mounted){gas=GMAX;toast('Gás reabastecido')}else toast('Pouse para trocar o gás')},nop);
 hold('bA',function(){slash()},nop);
@@ -649,12 +651,12 @@ function toggleMount(){
   mounted=best;myHorse=best;best.call=false;P.set(best.p.x,best.p.y,best.p.z);V.set(best.v.x,0,best.v.z);best.sp=Math.hypot(V.x,V.z);hooks.forEach(release);grounded=true;toast('Montado');
 }
 function dismount(hop){
-  var h=mounted;if(!h)return;mounted=null;
+  var h=mounted;if(!h)return;mounted=null;gallopOn=false;
   h.v.set(V.x,0,V.z);P.y=terrH(P.x,P.z)+2.6;V.y=hop?4:6;V.x*=.6;V.z*=.6;grounded=false;
 }
 function rideStep(dt,wish,ml){
-  var h=mounted,gal=inp.boost&&stam>8&&ml>.3;
-  var tgt=ml<.08?0:gal?20:(ml<.4?2.8:ml<.75?7:12);
+  var h=mounted,gal=(inp.boost||gallopOn)&&stam>8&&ml>.3;if(stam<=8)gallopOn=false;
+  var tgt=ml<.08?0:gal?24:(ml<.4?2.8:ml<.75?7:12);
   if(ml>.08){
     var want=Math.atan2(wish.x,wish.z),df=want-h.ry;
     while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;
@@ -662,10 +664,10 @@ function rideStep(dt,wish,ml){
     h.ry+=Math.max(-tr*dt,Math.min(tr*dt,df));
     if(Math.abs(df)>1.9&&h.sp>4)tgt=Math.min(tgt,3);
   }
-  if(tgt>h.sp)h.sp+=Math.min(tgt-h.sp,(gal?6:5)*dt);else h.sp-=Math.min(h.sp-tgt,13*dt);
+  if(tgt>h.sp)h.sp+=Math.min(tgt-h.sp,(gal?8:6)*dt);else h.sp-=Math.min(h.sp-tgt,13*dt);
   var k=1-Math.exp(-5*dt);
   V.x+=(Math.sin(h.ry)*h.sp-V.x)*k;V.z+=(Math.cos(h.ry)*h.sp-V.z)*k;V.y=0;
-  stam=gal?Math.max(0,stam-5*dt):Math.min(100,stam+(h.sp<4?18:9)*dt);
+  stam=gal?Math.max(0,stam-1.4*dt):Math.min(100,stam+(h.sp<4?14:6)*dt);
   P.x+=V.x*dt;P.z+=V.z*dt;gnd(P);
   collide(P,V,1.1,true);gnd(P);V.y=0;grounded=true;
   var vh=Math.hypot(V.x,V.z);if(vh<h.sp*.6)h.sp=vh;
@@ -707,10 +709,17 @@ function faceTex(v,skin){
     f.fillStyle='#4a0f0f';f.fillRect(34,66,60,40);
     f.fillStyle='#f4efe6';for(var u1=36;u1<92;u1+=10)f.fillRect(u1,67,8,11);
     f.fillStyle='#a04040';f.fillRect(50,92,28,12);
+  }else if(v===4){
+    f.fillStyle='#fff';f.fillRect(22,36,32,14);f.fillRect(74,36,32,14);f.fillStyle='#2a3a2a';f.fillRect(34,37,10,12);f.fillRect(86,37,10,12);
+    f.fillStyle='#1a1a1a';f.beginPath();f.moveTo(18,24);f.lineTo(58,36);f.lineTo(58,30);f.lineTo(20,18);f.closePath();f.fill();f.beginPath();f.moveTo(110,24);f.lineTo(70,36);f.lineTo(70,30);f.lineTo(108,18);f.closePath();f.fill();
+    f.fillStyle='#4a0f0f';f.fillRect(24,70,80,34);f.fillStyle='#f4efe6';for(var u4=26;u4<102;u4+=8){f.fillRect(u4,71,6,13);f.fillRect(u4,90,6,12)}
   }else if(v===3){
-    f.fillStyle='#fff';f.fillRect(24,34,28,14);f.fillRect(76,34,28,14);f.fillStyle='#3a5a8a';f.fillRect(34,35,10,12);f.fillRect(86,35,10,12);
-    f.fillStyle='#1a1a1a';f.fillRect(22,30,32,4);f.fillRect(74,30,32,4);f.fillRect(20,26,6,6);f.fillRect(102,26,6,6);
-    f.fillStyle='#b88a6c';f.fillRect(60,56,4,10);f.fillRect(66,56,4,10);f.fillStyle='#a04050';f.fillRect(48,82,32,8);
+    f.fillStyle='#7a2a2a';f.fillRect(14,26,40,30);f.fillRect(74,26,40,30);
+    f.fillStyle='#f2efe8';f.fillRect(22,34,28,14);f.fillRect(78,34,28,14);
+    f.fillStyle='#4a78b8';f.fillRect(31,35,12,12);f.fillRect(87,35,12,12);f.fillStyle='#111';f.fillRect(35,38,5,6);f.fillRect(91,38,5,6);
+    f.fillStyle='#111';f.fillRect(18,28,36,4);f.fillRect(74,28,36,4);f.fillRect(14,24,6,6);f.fillRect(108,24,6,6);
+    f.fillStyle='#8a3a3a';f.fillRect(60,54,4,12);f.fillRect(66,54,4,12);
+    f.fillStyle='#5a1818';f.fillRect(40,80,48,6);f.fillStyle='#e8e0d0';for(var u5=42;u5<86;u5+=6)f.fillRect(u5,80,4,4);
   }else{
     f.fillStyle='#2a2a2a';f.fillRect(22,38,32,6);f.fillRect(74,38,32,6);
     f.fillStyle='#b88a6c';f.fillRect(58,56,5,10);f.fillRect(66,56,5,10);
@@ -726,7 +735,8 @@ var TK=[
   {tw:1.1,al:1,hs:1.5,hair:0x8a3a22,skin:0xe2bd9a,face:1,spd:4.5},
   {tw:.8,al:1.6,hs:1,hair:0x222222,skin:0xcbbfae,face:2,spd:13,ab:1},
   {tw:1.2,al:1.35,hs:1.2,hair:0x101010,skin:0xc4b3a1,face:1,spd:9,ab:2},
-  {tw:.95,al:1.15,hs:1,hair:0xc9a24a,skin:0xcdb89a,face:3,spd:11,fem:1}
+  {tw:.85,al:1.25,hs:.95,hair:0xd8b24a,skin:0xb5544a,face:3,spd:13,fem:1},
+  {tw:1.35,al:1.1,hs:1.05,hair:0x1a1a1a,skin:0xa06a50,face:4,spd:9,eren:1}
 ];
 var dummies=[],debris=[],tgList=[],tnow=0,tpv=new T.Vector3(),tvv=new T.Vector3(),stats={kp:0,ks:0,lost:0};
 function ease(x){return x*x*(3-2*x)}
@@ -749,9 +759,16 @@ function makeTitan(x,z,sc,ki){
   dm.arms=[-1,1].map(function(k){var a=new T.Group();a.rotation.order='YXZ';a.position.set(k*(1.5*K.tw+.55),6.6,0);g.add(a);var ac={p:[],n:[],u:[],c:[]},ah=3.2*K.al;put(ac,new T.BoxGeometry(.9,ah,.9),K.skin,0,-ah/2,0,true);put(ac,new T.BoxGeometry(1.25,1.1,1.25),K.skin,0,-ah-.3,0,true);var am=mesh(ac,hmat);scene.remove(am);a.add(am);am.userData.dummy=dm;return a});
   var hg=new T.Group();hg.position.set(0,6.7,0);hg.scale.setScalar(K.hs);g.add(hg);
   var acc={p:[],n:[],u:[],c:[]},hb=function(w,h,d,c,px,py,pz){put(acc,new T.BoxGeometry(w,h,d),c,px,py,pz,true)};
-  hb(1.5,1,1.3,K.skin,0,0,.05);hb(2.3,2.4,2.2,K.skin,0,1.2,.1);hb(2.5,1.1,2.4,K.hair,0,2.5,.05);hb(2.5,2,.7,K.hair,0,1.9,-1.2);hb(2.4,.5,.4,K.hair,0,2.15,1.25);hb(.55,2.2,2.3,K.hair,-1.4,.9,0);hb(.55,2.2,2.3,K.hair,1.4,.9,0);hb(.8,.7,.3,0xc0453a,0,.4,-.95);
+  hb(1.5,1,1.3,K.skin,0,0,.05);hb(K.fem?1.9:2.3,2.4,2.2,K.skin,0,1.2,.1);if(K.fem)hb(1.1,.7,1.1,K.skin,0,.1,1.0);hb(2.5,1.1,2.4,K.hair,0,2.5,.05);hb(2.5,2,.7,K.hair,0,1.9,-1.2);hb(2.4,.5,.4,K.hair,0,2.15,1.25);hb(.55,2.2,2.3,K.hair,-1.4,.9,0);hb(.55,2.2,2.3,K.hair,1.4,.9,0);if(K.fem){hb(.9,.9,2.6,K.hair,0,1.1,-2.5);hb(.7,1.8,.7,K.hair,0,-.1,-2.9)}if(K.eren){hb(.5,1.3,.5,K.hair,-.9,3.1,0);hb(.5,1.3,.5,K.hair,.9,3.1,0);hb(.5,1.5,.5,K.hair,0,3.2,.4)}hb(.8,.7,.3,0xc0453a,0,.4,-.95);
   var hm=mesh(acc,hmat);scene.remove(hm);hg.add(hm);hm.userData.dummy=dm;
-  var fm=new T.Mesh(new T.PlaneGeometry(2.1,1.8),new T.MeshLambertMaterial({map:faceTex(K.face,K.skin)}));fm.position.set(0,1,1.22);hg.add(fm);fm.userData.dummy=dm;
+  var fm=new T.Mesh(new T.PlaneGeometry(K.fem?1.8:2.1,1.8),new T.MeshLambertMaterial({map:faceTex(K.face,K.skin)}));fm.position.set(0,1,1.22);hg.add(fm);fm.userData.dummy=dm;
+  if(K.fem){
+    var mc={p:[],n:[],u:[],c:[]},mb=function(w,h,d,c,px,py,pz){put(mc,new T.BoxGeometry(w,h,d),c,px,py,pz,true)};
+    for(var q=0;q<3;q++)mb(2.2,.12,.1,0x7a2a2a,0,4.2+q*.7,.95);
+    mb(.12,2.6,.1,0x7a2a2a,0,5.2,.95);mb(1.2,1.1,.12,0xcf7a68,-.7,5.9,.93);mb(1.2,1.1,.12,0xcf7a68,.7,5.9,.93);
+    mb(1.1,.9,1.0,0xc86a58,-1.85,6.3,0);mb(1.1,.9,1.0,0xc86a58,1.85,6.3,0);mb(.9,.1,.9,0x7a2a2a,0,2.4,.4);
+    var mm=mesh(mc,hmat);scene.remove(mm);g.add(mm);mm.userData.dummy=dm;
+  }
   dm.nape=new T.Vector3(0,6.7+.4*K.hs,-.95*K.hs);
   dm.eye=new T.Vector3(0,6.7+1.2*K.hs,1.3*K.hs);
   scene.add(g);g.updateMatrixWorld(true);
@@ -829,7 +846,7 @@ function buildTargets(){
   tgList.length=0;
   if(hp>0&&!playerHeld)tgList.push({x:P.x,z:P.z,y:P.y,ref:'p'});
   squad.forEach(function(s){
-    if(s.dead||s.st==='held')return;
+    if(s.dead||s.st==='held'||s.trapHide)return;
     if(s.st==='ride')tgList.push({x:s.h.p.x,z:s.h.p.z,y:2.5,ref:s});else tgList.push({x:s.p.x,z:s.p.z,y:s.p.y,ref:s});
   });
 }
@@ -842,8 +859,8 @@ function hurtPlayer(d,fx,fz){
 }
 function aiTitan(dm,dt){
   dm.sp=0;
-  if(!AIon||dm.dead||dm.down||dm.blind||dm.bound||dm.stunT>0)return;
-  var K=dm.K,sense=(140+35*dm.sc)*(K.ab?1.4:1),reach=2.4+2.2*dm.sc;
+  if(!AIon||dm.dead||dm.down||dm.blind||dm.bound||dm.cine||dm.stunT>0)return;
+  var K=dm.K,sense=K.fem?1e6:(140+35*dm.sc)*(K.ab?1.4:1),reach=2.4+(K.fem?2.8:2.2)*dm.sc;
   if(dm.held){
     dm.holdT+=dt;holdPos(dm);
     if(dm.held==='p'){hp=Math.max(0,hp-40*dt)}
@@ -857,7 +874,7 @@ function aiTitan(dm,dt){
   var want=dm.ry,sp=0;
   if(dm.atk>0){
     dm.atk-=dt;
-    if(!dm.struck&&dm.atk<.3){dm.struck=true;tryGrab(dm,reach)}
+    if(!dm.struck&&dm.atk<.3){dm.struck=true;if(dm.fem)femHit(dm);else tryGrab(dm,reach)}
     if(dm.atk<=0)dm.cd=1.6;
   }else{
     if(dm.cd>0)dm.cd-=dt;
@@ -1025,7 +1042,7 @@ function updFx(dt){
       }
       if(dm.stunT>0)dm.stunT-=dt;
       if(dm.blind){dm.bt+=dt;if(dm.bt>10)dm.blind=false}
-      aiTitan(dm,dt);animTitan(dm,dt);
+      if(!dm.cine){aiTitan(dm,dt);animTitan(dm,dt)}
     }
     if(dm.flash>0){dm.flash-=dt;if(dm.flash<=0)dm.body.material.color.setHex(dm.skin)}
   });
@@ -1246,6 +1263,7 @@ function squadUpdate(dt){
     Ox=sq.o.x;Oz=sq.o.z;hd=sq.head;ospd=sp0;
   }else if(mv==='stop'){Ox=sq.o.x;Oz=sq.o.z;hd=sq.head;ospd=0}
   else{Ox=0;Oz=266;hd=0;ospd=14}
+  sq.lastO={x:Ox,z:Oz};
   if(mv==='follow'||mv==='march'||mv==='fast')trailPush(Ox,Oz);
   var rk=0,nr=0,wagonsReady=0,wagonsN=0,B=sq.base;
   squad.forEach(function(s){
@@ -1258,14 +1276,16 @@ function squadUpdate(dt){
       if(seen&&(front||Math.hypot(seen.x-pp.x,seen.z-pp.z)<60))reportTitan(s,seen);
     }
     if(s.st==='ride'){
-      if(s.role!=='wagon'&&s.role!=='commander'){var thr=cb?nearestTitan(h.p.x,h.p.z,160):nearestTitan(h.p.x,h.p.z,defR(s));if(thr&&s.cool<=0){startFight(s,thr,!cb);return}}
-      var tx,tz,sl;
-      if(mv==='retreat'){var row=Math.floor(myrk/24),c=myrk%24;tx=(c%2?1:-1)*(22+(c>>1)*11);tz=266-row*8}
+      if(s.role!=='wagon'&&s.role!=='commander'&&!s.trap){var thr=cb?nearestTitan(h.p.x,h.p.z,160):nearestTitan(h.p.x,h.p.z,defR(s));if(thr&&s.cool<=0){startFight(s,thr,!cb);return}}
+      var tx,tz,sl,onTrap=s.trap&&trap&&trap.phase!=='done';
+      if(onTrap){tx=s.trap.x;tz=s.trap.z}
+      else if(mv==='retreat'){var row=Math.floor(myrk/24),c=myrk%24;tx=(c%2?1:-1)*(22+(c>>1)*11);tz=266-row*8}
       else if(mv==='base'&&B){sl=baseSlot(s,B);tx=sl.x;tz=sl.z}
       else{sl=slotFor(s,sq.form,Ox,Oz,hd);tx=sl.x;tz=sl.z}
       var wp=routeWp(h.p,tx,tz);if(wp){tx=wp.x;tz=wp.z}
-      var dd=Math.hypot(tx-h.p.x,tz-h.p.z),cap=s.role==='wagon'?16:22,stopMv=(mv==='base'||mv==='retreat'||mv==='stop')&&!wp;
+      var dd=Math.hypot(tx-h.p.x,tz-h.p.z),cap=s.role==='wagon'?16:22,stopMv=(onTrap||mv==='base'||mv==='retreat'||mv==='stop')&&!wp;
       rideAI(h,dt,tx,tz,stopMv?Math.min(cap,dd*1.2):Math.min(cap,ospd+dd*1.3),(dd<2&&!wp&&!stopMv)?hd:undefined);
+      if(onTrap&&dd<4&&h.sp<1.5&&!s.trapReady){s.trapReady=true;s.trapHide=true}
       s.g.position.set(h.p.x,h.p.y+1.35,h.p.z);s.g.rotation.y=h.ry+Math.PI;s.g.rotation.x=0;
       if(s.role==='wagon'){wagonsN++;if(mv==='base'&&dd<6&&h.sp<1.5)wagonsReady++}
     }else{
@@ -1286,7 +1306,7 @@ function squadUpdate(dt){
 }
 // ---- comandante de IA: guia a formação até Maria, desvia dos titãs e avisa com sinalizador verde
 function aiCommand(dt){
-  if(sq.cmdr!=='ai'||sq.mv==='base'||sq.mv==='stop')return;
+  if(sq.cmdr!=='ai'||sq.mv==='base'||sq.mv==='stop'||(femSt!=='none'&&femSt!=='wait'&&femSt!=='done'))return;
   var Ox=sq.o.x,Oz=sq.o.z,gz=mis.stage>=5?(Oz>2460?2440:2300):(Oz<2330?2330:(Oz<2470?2480:5800)),gx=0;
   var vx=gx-Ox,vz=gz-Oz,dg=Math.hypot(vx,vz)||1;vx/=dg;vz/=dg;
   var danger=0,nearWall=Math.abs(Oz-2400)<150||Math.abs(Oz-6000)<150;
@@ -1305,7 +1325,7 @@ function aiCommand(dt){
   if(!sq.cb&&nearestTitan(Ox,Oz,70))sq.cb=true;
 }
 // ---- ordens
-function setMv(m){tr.length=0;if(m==='march'||m==='fast'||m==='stop')sq.o.set(P.x,0,P.z);if(m==='stop')sq.head=sq.fh;sq.mv=m;sq.pri=''}
+function setMv(m){var old=sq.mv;if(old!==m)tr.length=0;if(m==='march'||m==='fast'||m==='stop'){var lo=sq.lastO;if(lo)sq.o.set(lo.x,0,lo.z);else sq.o.set(P.x,0,P.z)}if(m==='stop'&&old==='follow')sq.head=sq.fh;sq.mv=m;sq.pri=''}
 function setHead(hd){
   if(sq.mv==='march'||sq.mv==='fast'){sq.head=hd}
   else{sq.head=hd;setMv('march')}
@@ -1321,8 +1341,8 @@ function cmd(c){
   if(sq.cmdr!=='me')return;
   var f=fwd(),hd=Math.atan2(f.x,f.z);
   if(c==='follow'){setMv('follow');toast('Esquadrão: siga o comandante')}
-  else if(c==='march'){sq.head=hd;setMv('march');toast('Esquadrão: marcha para '+compass(hd))}
-  else if(c==='fast'){sq.head=hd;setMv('fast');toast('Esquadrão: GALOPE para '+compass(hd))}
+  else if(c==='march'){if(sq.mv==='follow')sq.head=sq.fh;setMv('march');toast('Esquadrão: marcha para '+compass(sq.head))}
+  else if(c==='fast'){if(sq.mv==='follow')sq.head=sq.fh;setMv('fast');toast('Esquadrão: GALOPE para '+compass(sq.head))}
   else if(c==='stop'){setMv('stop');toast('Esquadrão: parar e manter posição')}
   else if(c==='combat'){sq.cb=true;sq.pri='';toast('Esquadrão: combater os titãs (e seguir em frente)')}
   else if(c==='retreat'){setMv('retreat');toast('Esquadrão: recuar para as muralhas')}
@@ -1398,76 +1418,152 @@ function updMission(dt){
   var alive=squad.filter(function(s){return!s.dead}).length,lz=sq.cmdr==='me'?P.z:sq.o.z;
   if(mis.stage===0&&lz>300){mis.stage=1;toast('Fora da muralha Sina! Rumo à muralha Rose')}
   if(mis.stage===1&&lz>2470){mis.stage=2;toast('Muralha Rose atravessada! Rumo à floresta de árvores gigantes')}
-  if(mis.stage===2&&lz>4250){mis.stage=3;toast('Floresta de árvores gigantes!');spawnFemale()}
-  if(mis.stage===5&&lz<2340&&(sq.cmdr!=='me'||Math.abs(P.x)<80))endMission(true,'Titã Fêmea capturada e abatida; esquadrão de volta às muralhas');
+  if(mis.stage===2&&lz>4250){mis.stage=3;startTrap()}
+  if(mis.stage===5&&lz<2340&&(sq.cmdr!=='me'||Math.abs(P.x)<80))endMission(true,'Titã Fêmea derrotada, cadete resgatado e esquadrão de volta às muralhas');
   if(alive===0)endMission(false,'Todo o esquadrão foi perdido');
   mis.tick-=dt;
   if(mis.tick<=0){
     mis.tick=.25;
     var sc=squad.filter(function(s){return!s.dead&&s.role==='scout'}).length,vg=squad.filter(function(s){return!s.dead&&s.role==='vanguard'}).length,wg=squad.filter(function(s){return!s.dead&&s.role==='wagon'}).length;
-    var t=['Saia pela muralha Sina','Cruze a muralha Rose: '+Math.max(0,Math.round(2400-lz))+' m','Rumo à floresta: '+Math.max(0,Math.round(4250-lz))+' m','Segure a Titã Fêmea e capture-a com as cordas','Cena','Volte às muralhas (Rose): '+Math.max(0,Math.round(lz-2340))+' m'][mis.stage];
+    var t=['Saia pela muralha Sina','Cruze a muralha Rose: '+Math.max(0,Math.round(2400-lz))+' m','Rumo à floresta: '+Math.max(0,Math.round(4250-lz))+' m',
+      femSt==='wait'?(trap&&trap.phase==='armed'?'Armadilha pronta! Passe pela estrada e atraia a Titã Fêmea':'Esquadrão de captura monta a armadilha ('+(trap?trap.ready:0)+'/'+(trap?trap.total:0)+')'):(femSt==='hunt'?'Atraia a Titã Fêmea para a armadilha! Galope pela estrada':'Cabos presos! Segure a posição'),'Cena','Retirada autorizada: volte às muralhas (Rose): '+Math.max(0,Math.round(lz-2340))+' m'][mis.stage];
     $('obj').innerHTML='Soldados '+alive+'/'+squad.length+' • Batedores '+sc+' • Vanguarda '+vg+' • Carroças '+wg+'<br>'+(sq.cmdr==='me'?'Você comanda':'Comandante: IA')+' • Ordem: '+({follow:'segue você',march:'marcha',fast:'galope',stop:'parado',retreat:'recuo',base:'montar base'})[sq.mv]+(sq.cb?' + combate':'')+' • Rumo: '+compass(sq.head)+' • '+({file:'fila',spread:'semicírculo',wedge:'cunha'})[sq.form]+'<br>'+t;
   }
 }
 
-
-// ================= Titã Fêmea: segurar, capturar com cordas, cena do Capitão =================
-var fem=null,femSt='none',femCap=0,femBind=0,cine={on:false,t:0},capt=null;
+// ================= Titã Fêmea: armadilha na floresta, luta e resgate =================
+var fem=null,femSt='none',femBind=0,trap=null,ea=null,erenFig=null,cine={on:false,t:0,id:0},capt=null;
 var capG=new T.BufferGeometry();capG.setAttribute('position',new T.BufferAttribute(new Float32Array(40*6),3));capG.setDrawRange(0,0);
-var capL=new T.LineSegments(capG,new T.LineBasicMaterial({color:0xd8c8a0}));capL.frustumCulled=false;scene.add(capL);
+var capL=new T.LineSegments(capG,new T.LineBasicMaterial({color:0xe8dcb0}));capL.frustumCulled=false;scene.add(capL);
 function centroid(){var x=0,z=0,n=0;squad.forEach(function(s){if(!s.dead){var p=sdPos(s);x+=p.x;z+=p.z;n++}});return n?{x:x/n,z:z/n}:{x:P.x,z:P.z}}
+function startTrap(){
+  var Zt=4750,gs=squad.filter(function(s){return!s.dead&&s.cr>=0&&s.role==='guard'}).slice(0,12),acc={p:[],n:[],u:[],c:[]},lp=[];
+  for(var k=0;k<6;k++)for(var sd=-1;sd<=1;sd+=2){
+    var x=sd*30,z=Zt-30+k*12,y=terrH(x,z);
+    put(acc,new T.BoxGeometry(1.3,5,1.3),0x5a3f2b,x,y+2.5,z,true);
+    put(acc,new T.CylinderGeometry(.5,.5,2.2,8).rotateZ(Math.PI/2),0x8d9399,x-sd*.9,y+5.2,z,true);
+    lp.push({x:x-sd*1.4,y:y+5.2,z:z});
+  }
+  var g=new T.Group();accMesh(acc,g);g.scale.y=.01;scene.add(g);
+  trap={z:Zt,phase:'setup',ready:0,total:gs.length,obj:g,lp:lp};
+  gs.forEach(function(s,i){var sd=i%2?1:-1,row=i>>1;s.trap={x:sd*(36+(row%2)*5),z:Zt-30+row*10};s.trapReady=false});
+  femSt='wait';
+  toast('Floresta: o esquadrão de captura monta a armadilha; a frente atrai a Titã Fêmea pela estrada');
+}
 function spawnFemale(){
-  var x=(Math.random()<.5?-1:1)*110,z=Math.min(5500,(sq.cmdr==='me'?P.z:sq.o.z)+300);
-  fem=makeTitan(x,z,1.5,6);fem.fem=true;fem.aggro=true;femSt='hunt';femCap=0;
-  sq.cb=true;sq.pri='fem';
-  if(sq.cmdr==='me')setMv('stop');else sq.mv='stop';
+  var lz0=sq.cmdr==='me'?P.z:sq.o.z,x=(Math.random()<.5?-1:1)*18,z=Math.max(4100,lz0-260);
+  fem=makeTitan(x,z,2.1,6);fem.fem=true;fem.aggro=true;fem.rep=1e9;femSt='hunt';
+  sq.head=0;sq.cb=false;sq.pri='';
+  if(sq.cmdr==='me')setMv('fast');else sq.mv='fast';
   $('boss').style.display='block';
-  toast('Titã Fêmea à frente! Ordem: segurá-la na floresta; a fileira central a captura com as cordas');
+  toast('A Titã Fêmea aparece! Galope pela estrada e atraia-a para a armadilha!');
+}
+function femHit(dm){
+  var n=0;
+  squad.forEach(function(s){
+    if(s.dead||s.st==='held'||s.trapHide)return;
+    var p=sdPos(s),dx=p.x-dm.x,dz=p.z-dm.z,d=Math.hypot(dx,dz)||1;
+    if(d<12&&(dx*dm.fx+dz*dm.fz)/d>.05){s.dead=true;s.g.visible=false;stats.lost++;n++;steam(p.x,p.y+1,p.z)}
+  });
+  if(n)toast('A Titã Fêmea atingiu '+n+' soldado'+(n>1?'s':'')+'!');
+  if(hp>0&&!playerHeld){var d2=Math.hypot(P.x-dm.x,P.z-dm.z)||1;if(d2<12&&P.y<20)hurtPlayer(40,(P.x-dm.x)/d2,(P.z-dm.z)/d2)}
+}
+function fireTrap(){
+  femSt='bound';femBind=11;fem.bound=true;fem.atk=0;if(fem.held)releaseHeld(fem);
+  toast('FOGO! Os ganchos prenderam a Titã Fêmea!');
 }
 function updFemale(dt){
-  if(!fem||femSt==='none'||femSt==='dead')return;
-  var fx=fem.x,fz=fem.z,central=0;
-  squad.forEach(function(s){if(!s.dead&&s.cr>=0&&s.role!=='wagon'&&s.st==='ride'&&Math.hypot(s.h.p.x-fx,s.h.p.z-fz)<110)central++});
+  if(femSt==='none'||femSt==='done'||femSt==='cine')return;
+  var lz=sq.cmdr==='me'?P.z:sq.o.z;
+  if(femSt==='wait'){
+    var rd=0;squad.forEach(function(s){if(s.trap&&s.trapReady)rd++});trap.ready=rd;
+    trap.obj.scale.y=Math.max(.01,trap.total?rd/trap.total:1);
+    if(trap.phase==='setup'&&(trap.total===0||rd>=trap.total*.8)){trap.phase='armed';toast('Armadilha pronta!')}
+    if(lz>4330)spawnFemale();
+    return;
+  }
   if(femSt==='hunt'){
-    var held=fem.down||fem.blind||fem.stunT>0;
-    if(held&&central>0)femCap=Math.min(1,femCap+dt*central/35);else femCap=Math.max(0,femCap-dt*.04);
-    if(femCap>=1){femSt='bound';femBind=12;fem.bound=true;fem.atk=0;if(fem.held)releaseHeld(fem);toast('Titã Fêmea capturada com as cordas! Mantenha a posição')}
+    if(trap.phase!=='armed'&&fem.z>trap.z-160){trap.phase='armed';trap.obj.scale.y=1}
+    if((fem.z>trap.z-12&&Math.abs(fem.x)<45)||fem.z>trap.z+70)fireTrap();
+    if(lz>5350&&sq.mv==='fast'){if(sq.cmdr==='me')setMv('stop');else sq.mv='stop'}
+    $('boss').innerHTML='Titã Fêmea — rápida e forte! Atraia-a para a armadilha';
   }else if(femSt==='bound'){
-    femBind-=dt;if(femBind<=0){fem.bound=false;femSt='free';startCine()}
+    femBind-=dt;
+    fem.g.updateMatrixWorld(true);var c=fem.g.localToWorld(new T.Vector3(0,9,0)),a=capG.attributes.position.array,n=Math.min(trap.lp.length,40);
+    for(var i=0;i<n;i++){var o=i*6,l=trap.lp[i];a[o]=l.x;a[o+1]=l.y;a[o+2]=l.z;a[o+3]=c.x;a[o+4]=c.y;a[o+5]=c.z}
+    capG.setDrawRange(0,n*2);capG.attributes.position.needsUpdate=true;
+    $('boss').innerHTML='Titã Fêmea presa pelos cabos! Rompe em '+Math.max(0,Math.ceil(femBind))+' s';
+    if(femBind<=0)startCine1();
   }
-  var n=0,a=capG.attributes.position.array;
-  if(femSt==='bound'||(femSt==='hunt'&&femCap>.05)){
-    fem.g.updateMatrixWorld(true);var c=fem.g.localToWorld(new T.Vector3(0,5,0));
-    squad.forEach(function(s){if(n<38&&!s.dead&&s.cr>=0&&s.role!=='wagon'&&s.st==='ride'&&Math.hypot(s.h.p.x-fx,s.h.p.z-fz)<110){var o=n*6;a[o]=s.h.p.x;a[o+1]=s.h.p.y+2.5;a[o+2]=s.h.p.z;a[o+3]=c.x;a[o+4]=c.y;a[o+5]=c.z;n++}});
-  }
-  capG.setDrawRange(0,n*2);capG.attributes.position.needsUpdate=true;
-  $('boss').innerHTML='Titã Fêmea — '+(femSt==='bound'?'presa! solta em '+Math.max(0,Math.ceil(femBind))+' s':'captura '+Math.round(femCap*100)+'% (segure-a: pernas, olhos e golpes)');
 }
-function startCine(){
-  cine={on:true,t:0};$('bars').style.display='block';$('boss').style.display='none';
+function setCine(id,text){cine={on:true,t:0,id:id};$('bars').style.display='block';$('barsT').innerHTML=text;$('boss').style.display='none';hooks.forEach(release);capG.setDrawRange(0,0)}
+function flash(){var f=$('flash');f.style.opacity=1;setTimeout(function(){f.style.opacity=0},200)}
+function poseT(dm,x,z,ry,ph,al,ar,tilt){
+  dm.x=x;dm.z=z;dm.ry=ry;var gy=terrH(x,z);dm.gy=gy;
+  dm.g.position.set(x,gy+Math.abs(Math.sin(ph))*.12*dm.sc,z);dm.g.rotation.y=ry;dm.g.rotation.x=tilt||0;
+  dm.legs[0].rotation.x=Math.sin(ph)*.6;dm.legs[1].rotation.x=-Math.sin(ph)*.6;
+  dm.arms[0].rotation.x=al;dm.arms[1].rotation.x=ar;dm.fx=Math.sin(ry);dm.fz=Math.cos(ry);
+}
+function startCine1(){
+  femSt='cine';trap.phase='done';setCine(1,'A Titã Fêmea rompe os cabos');mis.stage=4;
+  fem.bound=false;fem.cine=true;fem.box.off=true;fem.x0=fem.x;fem.z0=fem.z;fem.y0=terrH(fem.x,fem.z);
+  ea=makeTitan(fem.x0,fem.z0-90,1.5,7);ea.cine=true;ea.box.off=true;ea.g.visible=false;ea.rep=1e9;
+  squad.forEach(function(s){s.trap=null;s.trapHide=false;s.trapReady=false});
+}
+function cine1(dt){
+  cine.t+=dt;var t=cine.t,x0=fem.x0,z0=fem.z0,y0=fem.y0,ph=t*6,pf=Math.sin(t*5),pa=Math.sin(t*5+Math.PI);
+  if(t<1.8)poseT(fem,x0,z0,Math.PI,0,-.4+Math.sin(t*14)*.5,-.4-Math.sin(t*14)*.5,0);
+  if(t>=1.8&&!cine.fl){cine.fl=true;flash();ea.g.visible=true;$('barsT').innerHTML='O Titã de Ataque surge e enfrenta a Titã Fêmea'}
+  if(t>=1.8){
+    var D=t<4.2?90-74*((t-1.8)/2.4):16,fight=t>=4.2&&t<9.2,bite=t>=11;
+    poseT(ea,x0,z0-D,0,t<4.2?ph:ph*.6,fight?-1.3*Math.max(0,pa)-.2:-.3,fight?-1.3*Math.max(0,-pa)-.2:-.3,t>9.4?-Math.min(1.25,(t-9.4)*1.6):0);
+    poseT(fem,x0,z0+(t>9?Math.min(3,(t-9)*2):0),Math.PI,t<4.2?0:ph*.6,fight?-1.5*Math.max(0,-pf)-.2:(bite?-2.3:-.5),fight?-1.5*Math.max(0,pf)-.2:(bite?-2.3:-.5),bite?.45:0);
+    if(t>9.4&&t<9.6&&!cine.k){cine.k=true;$('barsT').innerHTML='A Titã Fêmea derruba o Titã de Ataque'}
+    if(t>12.4&&ea.g.visible){ea.g.visible=false;$('barsT').innerHTML='A Titã Fêmea devora o Titã de Ataque'}
+  }
+  if(t>13.2&&!cine.f2){
+    cine.f2=true;$('barsT').innerHTML='Retirada autorizada!';
+    for(var i=0;i<3;i++)spawnFlare(new T.Vector3(x0+(i-1)*60,y0+3,z0-120-i*25),'green');
+    sq.head=Math.PI;sq.cb=false;sq.pri='';if(sq.cmdr==='me')setMv('fast');else sq.mv='fast';
+    toast('Retirada autorizada!');
+  }
+  var a=.6+t*.22,rad=t<1.8?75:55;
+  cam.position.set(x0+Math.cos(a)*rad,y0+(t<1.8?26:16),z0-8+Math.sin(a)*rad);cam.lookAt(new T.Vector3(x0,y0+10,z0-D0(t)));
+  if(t>15)startCine2();
+}
+function D0(t){return t<1.8?0:(t<4.2?20:8)}
+function startCine2(){
+  cine={on:true,t:0,id:2};$('barsT').innerHTML='O Capitão chega para resgatar o cadete';
+  if(ea){ea.dead=true;ea.g.visible=false;ea.box.off=true;ea=null}
   capt=makeSoldierModel(3);capt.userData.blade.visible=true;scene.add(capt);
-  fem.g.updateMatrixWorld(true);
-  cine.p0=new T.Vector3(fem.x+(P.x>fem.x?-70:70),terrH(fem.x,fem.z)+45,fem.z-60);
-  capt.position.copy(cine.p0);hooks.forEach(release);capG.setDrawRange(0,0);
+  fem.x=fem.x0;fem.z=fem.z0+3;
+  cine.p0=new T.Vector3(fem.x0-90,fem.y0+55,fem.z0-70);capt.position.copy(cine.p0);
 }
-function updCine(dt){
-  cine.t+=dt;var t=cine.t;
+function cine2(dt){
+  cine.t+=dt;var t=cine.t,x0=fem.x,z0=fem.z,y0=fem.y0;
   fem.g.updateMatrixWorld(true);
-  var np=fem.g.localToWorld(fem.nape.clone()),c0=fem.g.localToWorld(new T.Vector3(0,5,0));
-  var u=Math.max(0,Math.min(1,(t-1.5)/3)),e=u*u*(3-2*u),ang=e*8+1,rad=(1-e)*40+3;
-  var tx=c0.x+Math.cos(ang)*rad,ty=c0.y+(1-e)*30*Math.cos(u*3)+(np.y-c0.y)*e,tz=c0.z+Math.sin(ang)*rad;
-  if(t<1.5)capt.position.copy(cine.p0);else{capt.position.x+=(tx-capt.position.x)*Math.min(1,dt*10);capt.position.y+=(ty-capt.position.y)*Math.min(1,dt*10);capt.position.z+=(tz-capt.position.z)*Math.min(1,dt*10)}
-  capt.rotation.y=Math.atan2(tx-c0.x,tz-c0.z)+Math.PI/2;capt.rotation.z=t*10;
-  if(t>4.6&&femSt==='free'){femSt='dead';killTitan(fem,'x');stats.kp--;toast('Titã Fêmea derrotada!')}
-  if(t<1.5){cam.position.set(fem.x-50,terrH(fem.x,fem.z)+22,fem.z-60);cam.lookAt(c0)}
-  else if(t<4.6){var dx=capt.position.x-c0.x,dz=capt.position.z-c0.z,dl=Math.hypot(dx,dz)||1;cam.position.set(capt.position.x+dx/dl*14,capt.position.y+5,capt.position.z+dz/dl*14);cam.lookAt(capt.position)}
-  else{var a2=(t-4.6)*.6;cam.position.set(c0.x+Math.cos(a2)*45,c0.y+8,c0.z+Math.sin(a2)*45);cam.lookAt(c0)}
-  if(t>8){
-    cine.on=false;$('bars').style.display='none';scene.remove(capt);capt=null;mis.stage=5;sq.cb=false;sq.pri='';
+  var head=fem.g.localToWorld(new T.Vector3(0,8.2,1.5)),mouth=fem.g.localToWorld(new T.Vector3(0,7.4,2));
+  poseT(fem,x0,z0,Math.PI,0,t<2.8?-2.3:-.6,t<2.8?-2.3:-.6,t<3.6?.45:Math.min(1.35,.45+(t-3.6)*.9));
+  var u=Math.min(1,t/2.6),e=u*u*(3-2*u),sw=(1-e)*30;
+  var tx=head.x+Math.cos(e*9)*sw-4*e,ty=head.y+(1-e)*(cine.p0.y-head.y)+Math.sin(e*9)*sw*.4,tz=head.z+Math.sin(e*9)*sw-3*e;
+  if(t<5.2){capt.position.set(tx,ty,tz)}
+  capt.rotation.z=t*11;capt.rotation.y=Math.atan2(tx-head.x,tz-head.z)+Math.PI/2;
+  if(t>=2.8&&!cine.a){cine.a=true;ripArm(fem,0);ripArm(fem,1);$('barsT').innerHTML='O Capitão corta as mãos da Titã Fêmea'}
+  if(t>=3.4&&!cine.b){cine.b=true;fem.blind=true;$('barsT').innerHTML='O Capitão corta os olhos dela'}
+  if(t>=5.2&&!cine.c){cine.c=true;erenFig=makeSoldierModel(5);erenFig.scale.setScalar(.9);scene.add(erenFig);$('barsT').innerHTML='O Capitão resgata o cadete da boca da Titã Fêmea!';toast('O cadete foi resgatado!')}
+  if(t>=5.2){var k=t-5.2;capt.position.set(mouth.x,mouth.y+3+k*3,mouth.z-k*12);erenFig.position.set(capt.position.x,capt.position.y-1.3,capt.position.z);erenFig.rotation.x=1.4}
+  var camP;
+  if(t<2.6){cam.position.set(x0+45,y0+24,z0-45);cam.lookAt(capt.position)}
+  else if(t<5.2){var a2=(t-2.6)*.7;cam.position.set(head.x+Math.cos(a2)*34,head.y+6,head.z+Math.sin(a2)*34);cam.lookAt(head)}
+  else{cam.position.set(capt.position.x+14,capt.position.y+4,capt.position.z+22);cam.lookAt(capt.position)}
+  if(t>9){
+    cine.on=false;$('bars').style.display='none';scene.remove(capt);capt=null;if(erenFig){scene.remove(erenFig);erenFig=null}
+    killTitan(fem,'x');stats.kp--;femSt='done';mis.stage=5;sq.cb=false;sq.pri='';
     if(sq.cmdr==='me'){sq.head=Math.PI;setMv('march')}else{sq.mv='march';sq.head=Math.PI}
     toast('Missão: voltar às muralhas');
   }
 }
+function updCine(dt){if(cine.id===1)cine1(dt);else cine2(dt)}
 function takeOver(){
   var c=null,bd=1e9;
   squad.forEach(function(s){if(s.dead||s.st!=='ride'||s.role==='wagon'||s.role==='commander')return;var d=Math.hypot(s.h.p.x-P.x,s.h.p.z-P.z);if(d<bd){bd=d;c=s}});
